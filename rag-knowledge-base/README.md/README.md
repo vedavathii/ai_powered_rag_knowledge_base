@@ -1,8 +1,23 @@
-## Project Overview
+# AI Knowledge Base (RAG with LangChain, ChromaDB & Gemini)
 
-This project is an AI-powered Retrieval-Augmented Generation (RAG) knowledge base built with **Python**, **LangChain**, and **ChromaDB**. It ingests PDF documents—such as research papers or reference documents—into a persistent local vector store and answers user questions using retrieved context and source citations through a chat interface.
+A Retrieval-Augmented Generation (RAG) application built with LangChain, ChromaDB, Streamlit, and Google Gemini. It lets you ingest local PDF documents, upload new PDFs from the UI, ask grounded questions with multi-turn follow-up context, and inspect cited source pages and snippets.
 
-### Key Capabilities
-- **Document Ingestion (`ingest.py`):** Loads PDF files, splits text into manageable chunks, generates embeddings, and stores them locally in ChromaDB (`chroma_db/`).
-- **Grounded Q&A & Citations (`app.py`):** Retrieves relevant document chunks for a user query and generates answers grounded in the source material with citations.
-- **Clean Repository Hygiene (`.gitignore`):** Keeps local secrets (`.env`), virtual environments (`venv/`), and generated vector databases (`chroma_db/`) excluded from Git.
+## Features
+
+- **PDF Ingestion & Live Upload:** Index PDFs from `./docs` via `ingest.py` or upload new PDFs directly from the Streamlit sidebar.
+- **Grounded Answers & Source Citations:** Answers are restricted to retrieved document chunks with expandable source cards showing the file name, page number, and text snippet.
+- **Multi-Turn Follow-Up Support:** Reformulates follow-up questions using recent chat history before retrieving context from ChromaDB.
+- **Zero-Infrastructure Vector Store:** Uses a local persistent ChromaDB directory (`./chroma_db`) and Google Gemini free-tier models.
+
+## Project Structure
+
+```text
+rag-knowledge-base/
+├── docs/              # Source PDF files
+├── chroma_db/         # Persistent local vector database (generated)
+├── .env               # Local environment variables (git-ignored)
+├── .env.example       # Template for required environment variables
+├── .gitignore         # Git ignore rules
+├── requirements.txt   # Python dependencies
+├── ingest.py          # Batch CLI script to chunk and index PDFs in ./docs
+└── app.py             # Streamlit chat interface and sidebar document manager
