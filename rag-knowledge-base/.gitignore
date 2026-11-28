@@ -1,0 +1,19 @@
+﻿# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & cache
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local vector database & temporary build files
+chroma_db/
+make_sample_pdf.py
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
