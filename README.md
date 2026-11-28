@@ -47,13 +47,6 @@ This project walks through the foundational pipeline of character-level language
 5. **Bigram Training & Loss Logging:** Trains an `nn.Embedding(vocab_size, vocab_size)` lookup model using cross-entropy loss and records training/validation losses across steps.
 6. **Before vs. After Generation:** Generates character sequences before and after training to observe how bigram probabilities change.
 
-## How to Run on Google Colab
-
-1. Open [Google Colab](https://colab.research.google.com/) and create a **New notebook**.
-2. *(Optional)* Go to **Runtime > Change runtime type** and select **T4 GPU**.
-3. Paste the training script into a code cell and run it (`Shift + Enter`).
-4. *(Optional)* Add a second code cell using `matplotlib` to plot `loss_history` (`step`, `train_loss`, `val_loss`).
-5. Save your notebook via **File > Save** or **File > Download > Download .ipynb**.
 
 ## Expected Results & Notes on Output
 
