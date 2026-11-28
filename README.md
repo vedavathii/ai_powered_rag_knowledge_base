@@ -1,3 +1,4 @@
+<img width="1531" height="822" alt="Screenshot 2026-11-28 101615" src="https://github.com/user-attachments/assets/5f82f3cb-cf9c-458d-bfba-f59edba83f48" />
 # AI Knowledge Base (RAG with LangChain, ChromaDB & Gemini)
 
 A Retrieval-Augmented Generation (RAG) web app built with LangChain, ChromaDB, Streamlit, and Google Gemini. It indexes local PDF files, supports uploading new PDFs from the sidebar, answers questions grounded in retrieved chunks with page citations, and handles multi-turn follow-up questions.
